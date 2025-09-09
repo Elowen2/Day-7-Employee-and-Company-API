@@ -30,4 +30,19 @@ public class EmployeeController {
         }
         return null;
     }
+
+    @GetMapping
+    public List<Employee> index(@RequestParam(required = false) String gender){
+        List<Employee> result = new ArrayList<>();
+        for(Employee e : employees) {
+            if(e.gender().compareToIgnoreCase(gender) == 0) {
+                result.add(e);
+            }
+        }
+        return result;
+    }
+
+    public void clear() {
+        employees.clear();
+    }
 }
