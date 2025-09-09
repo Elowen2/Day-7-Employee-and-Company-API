@@ -85,4 +85,20 @@ public class EmployeeControllerTest {
                 .andExpect(jsonPath("$[0].salary").value(expect.salary()));
 
     }
+
+    //GET employee list
+    @Test
+    void should_return_employee_list() throws Exception{
+        Employee expect = controller.create(new Employee(null, "John Smith", 32, "Male", 5000.0));
+        controller.create(new Employee(null,"Lily",22,"Female",5000.0));
+        MockHttpServletRequestBuilder request = get("/employees")
+                .contentType(MediaType.APPLICATION_JSON);
+        mockMvc.perform(request)
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].id").value(expect.id()))
+                .andExpect(jsonPath("$[0].name").value(expect.name()))
+                .andExpect(jsonPath("$[0].age").value(expect.age()))
+                .andExpect(jsonPath("$[0].gender").value(expect.gender()))
+                .andExpect(jsonPath("$[0].salary").value(expect.salary()));
+    }
 }
