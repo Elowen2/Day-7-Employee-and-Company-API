@@ -60,5 +60,16 @@ public class CompanyControllerTest {
                 .andExpect(content().contentType(MediaType.APPLICATION_JSON))
                 .andExpect(jsonPath("$").isArray());
     }
+    // POST :create a new company
+    @Test
+    void testCreateCompany() throws Exception {
+        Company company = new Company(null, "spring");
+        mockMvc.perform(post("/companies")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(company)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.name").value("spring"))
+                .andExpect(jsonPath("$.id").isNumber());
+    }
 }
 
