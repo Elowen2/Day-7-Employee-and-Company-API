@@ -101,4 +101,19 @@ public class EmployeeControllerTest {
                 .andExpect(jsonPath("$[0].gender").value(expect.gender()))
                 .andExpect(jsonPath("$[0].salary").value(expect.salary()));
     }
+
+    //update an employee age and salary
+    @Test
+    void should_update_employee_age_and_salary() throws Exception{
+        Employee expect = controller.create(new Employee(null, "John Smith", 32, "Male", 5000.0));
+        MockHttpServletRequestBuilder request = put("/employees/{id}", expect.id())
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("{\"age\": 33, \"salary\": 6000.0}");
+        mockMvc.perform(request)
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(expect.id()))
+                .andExpect(jsonPath("$.age").value(33))
+                .andExpect(jsonPath("$.salary").value(6000.0));
+    }
+
 }

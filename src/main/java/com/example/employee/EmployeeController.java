@@ -14,16 +14,17 @@ public class EmployeeController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Employee create(@RequestBody Employee employee){
+    public Employee create(@RequestBody Employee employee) {
         int id = ++this.id;
-        Employee newEmployee = new Employee(id,employee.name(),employee.age(),employee.gender(),employee.salary());
+        Employee newEmployee = new Employee(id, employee.name(), employee.age(), employee.gender(), employee.salary());
         employees.add(newEmployee);
         return newEmployee;
     }
 
     @GetMapping("{id}")
-    public Employee get(@PathVariable int id){
-        for(Employee e : employees) {
+    public Employee get(@PathVariable int id) {
+
+        for (Employee e : employees) {
             if (e.id().equals(id)) {
                 return e;
             }
@@ -31,21 +32,39 @@ public class EmployeeController {
         return null;
     }
 
+    @PutMapping("{id}")
+    public Employee updateEmployee(@PathVariable int id, @RequestBody Employee updatedEmployee) {
+        for (int i = 0; i < employees.size(); i++) {
+            Employee employee = employees.get(i);
+            if (employee.id() == id) {
+                Employee newEmployee = new Employee(
+                        id,
+                        updatedEmployee.name(),
+                        updatedEmployee.age(),
+                        updatedEmployee.gender(),
+                        updatedEmployee.salary()
+                );
+                employees.set(i, newEmployee);
+                return newEmployee;
+            }
+        }
+        return null;
+    }
+
     @GetMapping
-    public List<Employee> index(@RequestParam(required = false) String gender){
-        if (gender == null){
+    public List<Employee> index(@RequestParam(required = false) String gender) {
+        if (gender == null) {
             return employees;
         }
 
         List<Employee> result = new ArrayList<>();
-        for(Employee e : employees) {
-            if(e.gender().compareToIgnoreCase(gender)== 0) {
+        for (Employee e : employees) {
+            if (e.gender().compareToIgnoreCase(gender) == 0) {
                 result.add(e);
             }
         }
         return result;
     }
-
 
 
     public void clear() {
