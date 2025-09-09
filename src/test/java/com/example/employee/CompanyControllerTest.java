@@ -89,5 +89,23 @@ public class CompanyControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.name").value("new"));
     }
+    // delete a company
+    @Test
+    void testDeleteCompany() throws Exception {
+        // create a new company
+        Company company = new Company(null, "toDelete");
+        mockMvc.perform(post("/companies")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(company)))
+                .andExpect(status().isOk());
+
+        // delete the company
+        mockMvc.perform(delete("/companies/1"))
+                .andExpect(status().isNoContent());
+
+        // try to get the deleted company
+        mockMvc.perform(get("/companies/1"))
+                .andExpect(status().isNotFound());
+    }
 }
 
