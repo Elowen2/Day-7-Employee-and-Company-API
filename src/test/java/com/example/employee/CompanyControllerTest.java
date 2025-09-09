@@ -45,5 +45,20 @@ public class CompanyControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.name").value("spring"));
     }
+    // get a specific company that does not exist
+    @Test
+    void testGetCompany_NotExists() throws Exception {
+        mockMvc.perform(get("/companies/999"))
+                .andExpect(status().isNotFound());
+    }
+
+    // get all companies by page
+    @Test
+    void testGetCompaniesByPage() throws Exception {
+        mockMvc.perform(get("/companies?page=1&size=5"))
+                .andExpect(status().isOk())
+                .andExpect(content().contentType(MediaType.APPLICATION_JSON))
+                .andExpect(jsonPath("$").isArray());
+    }
 }
 
