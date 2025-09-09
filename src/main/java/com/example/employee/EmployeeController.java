@@ -62,7 +62,7 @@ public class EmployeeController {
     }
 
     @GetMapping()
-    public List<Employee> index(@RequestParam(required = false) String gender,@RequestParam(required = false) Integer page, @RequestParam(required = false) Integer size) {
+    public List<Employee> index(@RequestParam(required = false) String gender, @RequestParam Integer page, @RequestParam Integer size) {
         if (page == null || size == null) {
             return employees;
         }

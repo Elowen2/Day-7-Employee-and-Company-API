@@ -123,4 +123,16 @@ public class EmployeeControllerTest {
         mockMvc.perform(delete("/employees/{id}", expect.id()))
                 .andExpect(status().isOk());
     }
+        //Page query,page equals 1,size equals 5
+    @Test
+    void should_query_employee_page() throws Exception{
+        mockMvc.perform(get("/employees?page=1&size=5"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.content").isArray())
+                .andExpect(jsonPath("$.content[0].id").value(1))
+                .andExpect(jsonPath("$.content[0].name").value("John Smith"))
+                .andExpect(jsonPath("$.content[0].age").value(32))
+                .andExpect(jsonPath("$.content[0].gender").value("Male"))
+                .andExpect(jsonPath("$.content[0].salary").value(5000.0));
+    }
 }
