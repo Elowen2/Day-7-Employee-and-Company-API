@@ -20,4 +20,14 @@ public class EmployeeController {
         employees.add(newEmployee);
         return newEmployee;
     }
+
+    @GetMapping("{id}")
+    public Employee get(@PathVariable int id){
+        for(Employee e : employees) {
+            if (e.id().equals(id)) {
+                return e;
+            }
+        }
+        return null;
+    }
 }

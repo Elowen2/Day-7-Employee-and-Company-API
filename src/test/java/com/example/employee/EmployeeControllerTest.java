@@ -8,6 +8,7 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -16,9 +17,10 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @SpringBootTest
 @AutoConfigureMockMvc
 public class EmployeeControllerTest {
-    @Autowired
+    @Autowired // inject the MockMvc instance
     private MockMvc mockMvc;
-
+    @Autowired
+        private EmployeeController employeeController;
     @Test
     void should_return_created_employee_when_post() throws Exception {
         String requestBody = """
@@ -30,11 +32,9 @@ public class EmployeeControllerTest {
                   "salary": 5000.0
                 }
                 """;
-       MockHttpServletRequestBuilder request =post("/employees")
+       MockHttpServletRequestBuilder request = post("/employees")
                .contentType(MediaType.APPLICATION_JSON)
                .content(requestBody);
-        //recreated
-
 
         mockMvc.perform(request)
                 .andExpect(status().isCreated())
@@ -43,5 +43,22 @@ public class EmployeeControllerTest {
                 .andExpect(jsonPath("$.age").value(32))
                 .andExpect(jsonPath("$.gender").value("Male"))
                 .andExpect(jsonPath("$.salary").value(5000.0));
+    }
+
+    @Test
+    void should_return_employee_when_get_employee_with_id_exist() throws Exception{
+        Employee employee = new Employee(null,"John Smith",32,"Male",5000.0);
+        Employee expect = employeeController.create(employee);
+        MockHttpServletRequestBuilder request = get("/employees/"+ expect.id())
+                .contentType(MediaType.APPLICATION_JSON);
+
+        mockMvc.perform(request)
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(expect.id()))
+                .andExpect(jsonPath("$.name").value(expect.name()))
+                .andExpect(jsonPath("$.age").value(expect.age()))
+                .andExpect(jsonPath("$.gender").value(expect.gender()))
+                .andExpect(jsonPath("$.salary").value(expect.salary()));
+
     }
 }
