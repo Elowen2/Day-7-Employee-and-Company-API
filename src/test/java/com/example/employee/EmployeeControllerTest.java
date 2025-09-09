@@ -116,4 +116,11 @@ public class EmployeeControllerTest {
                 .andExpect(jsonPath("$.salary").value(6000.0));
     }
 
+    //delete an employee
+    @Test
+    void should_delete_employee() throws Exception{
+        Employee expect = controller.create(new Employee(null, "John Smith", 32, "Male", 5000.0));
+        mockMvc.perform(delete("/employees/{id}", expect.id()))
+                .andExpect(status().isOk());
+    }
 }

@@ -51,6 +51,16 @@ public class EmployeeController {
         return null;
     }
 
+    @DeleteMapping("{id}")
+    public void deleteEmployee(@PathVariable int id) {
+            for (int i = 0; i < employees.size(); i++) {
+                Employee employee = employees.get(i);
+                if (employee.id() == id) {
+                    employees.remove(i);
+                }
+            }
+    }
+
     @GetMapping
     public List<Employee> index(@RequestParam(required = false) String gender) {
         if (gender == null) {
