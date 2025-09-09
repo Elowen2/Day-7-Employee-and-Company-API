@@ -71,5 +71,23 @@ public class CompanyControllerTest {
                 .andExpect(jsonPath("$.name").value("spring"))
                 .andExpect(jsonPath("$.id").isNumber());
     }
+    // PUT: update an existing company
+    @Test
+    void testUpdateCompany() throws Exception {
+        // create a new company
+        Company createReq = new Company(null, "old");
+        mockMvc.perform(post("/companies")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(createReq)))
+                .andExpect(status().isOk());
+
+        // update the company
+        Company updateReq = new Company(1L, "new");
+        mockMvc.perform(put("/companies/1")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(updateReq)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.name").value("new"));
+    }
 }
 
