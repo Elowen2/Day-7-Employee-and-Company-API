@@ -61,19 +61,20 @@ public class EmployeeController {
             }
     }
 
-    @GetMapping
-    public List<Employee> index(@RequestParam(required = false) String gender) {
-        if (gender == null) {
+    @GetMapping()
+    public List<Employee> index(@RequestParam(required = false) String gender,@RequestParam(required = false) Integer page, @RequestParam(required = false) Integer size) {
+        if (page == null || size == null) {
             return employees;
         }
-
-        List<Employee> result = new ArrayList<>();
-        for (Employee e : employees) {
-            if (e.gender().compareToIgnoreCase(gender) == 0) {
-                result.add(e);
-            }
+        if (gender == null) {
+            return employees.stream()
+                    .skip((long) (page - 1) * size)
+                    .limit(size)
+                    .toList();
         }
-        return result;
+
+        return employees.stream().filter(employee -> employee.gender().compareToIgnoreCase(gender) == 0)
+                .toList();
     }
 
 

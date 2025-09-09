@@ -29,5 +29,21 @@ public class CompanyControllerTest {
                 .andExpect(content().contentType(MediaType.APPLICATION_JSON))
                 .andExpect(jsonPath("$").isArray());
     }
+    // get a specific company
+    @Test
+    void testGetCompany_Exists() throws Exception {
+        // create a company
+        Company company = new Company(null, "spring");
+        mockMvc.perform(post("/companies")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(company)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.name").value("spring"));
+
+        // query the company
+        mockMvc.perform(get("/companies/1"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.name").value("spring"));
+    }
 }
 
